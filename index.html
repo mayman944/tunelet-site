@@ -215,6 +215,7 @@ footer { margin-top: 96px; background: var(--footer-bg); color: var(--footer-ink
 footer .wrap { padding-block: 56px 40px; display: grid; gap: 40px; }
 .foot-top { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)); gap: 32px; }
 .foot-top p { color: var(--footer-muted); max-width: 26rem; margin-top: 10px; font-size: 0.95rem; }
+.foot-top p.foot-tag { color: var(--footer-ink); font-size: clamp(1.25rem, 1rem + 1vw, 1.6rem); line-height: 1.2; font-weight: 500; letter-spacing: -0.02em; margin-top: 18px; max-width: none; }
 .foot-col { display: grid; gap: 10px; align-content: start; font-size: 0.92rem; }
 .foot-col .label { color: var(--footer-muted); }
 .foot-col a { text-decoration: none; color: var(--footer-ink); }
@@ -361,8 +362,8 @@ main > .wrap { position: relative; z-index: 1; }
   <div class="hero-bg" aria-hidden="true"><i class="blob a"></i><i class="blob b"></i><i class="blob c"></i></div>
   <div class="wrap">
     <div class="hero">
-      <div class="label">Private models for confidential work</div>
-      <h1>Local LLM fine-tuning for sensitive data.</h1>
+      <div class="label">Local LLM fine-tuning for sensitive data</div>
+      <h1>Train your AI to mind your business.</h1>
       <p class="lede">We install and fine-tune open models on your own workstation or server, so confidential records never leave your organisation.</p>
       <div class="actions">
         <a class="pill dark" href="#contact">Get early access <span class="arrow" aria-hidden="true">→</span></a>
@@ -632,6 +633,7 @@ main > .wrap { position: relative; z-index: 1; }
     <div class="foot-top">
       <div>
         <a class="brand" href="#top" aria-label="Tunelet AI home"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 11c2.4 0 2.4-7 4.8-7s2.4 14 4.8 14 2.4-10 4.8-10 2.2 3 3.6 3" style="fill:none;stroke:var(--footer-ink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Tunelet AI</a>
+        <p class="foot-tag">Your AI knows the world.<br>Teach it yours.</p>
         <p>Local LLM fine-tuning for sensitive data.</p>
       </div>
       <div class="foot-col"><span class="label">Product</span><a href="#how">How it works</a><a href="#domains">Domains</a><a href="#results">Results</a><a href="#private">Privacy</a></div>
