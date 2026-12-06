@@ -85,11 +85,11 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: saturate(1.4) blur(14px); }
 .nav .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
 .brand { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 1.12rem; letter-spacing: -0.02em; text-decoration: none; }
-.nav-links { display: flex; gap: 26px; font-size: 0.92rem; color: var(--muted); }
+.nav-links { display: flex; gap: 22px; font-size: 0.92rem; color: var(--muted); }
 .nav-links a { text-decoration: none; }
 .nav-links a:hover { color: var(--ink); }
 .nav .pill { margin-left: auto; }
-@media (max-width: 1040px) { .nav-links { display: none; } }
+@media (max-width: 1080px) { .nav-links { display: none; } }
 
 /* hero */
 .hero { text-align: center; padding-block: 88px 40px; }
@@ -174,15 +174,23 @@ section { padding-block: 96px 0; }
 @media (max-width: 560px) { .cards { grid-template-columns: minmax(0, 1fr); } }
 .caveat { margin-top: 20px; padding: 16px 20px; border-radius: var(--radius-md); border: 1px dashed var(--line); color: var(--muted); font-size: 0.92rem; }
 
-/* team: names and roles only */
+/* team: no photos; initials, role, name, affiliation, what each founder does, focus tags, LinkedIn */
 .team { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-.team li { background: var(--panel); border-radius: var(--radius-md); overflow: hidden; display: grid; align-content: start; min-width: 0; }
+.team > li { --acc: var(--wave-a); position: relative; background: var(--panel); border-radius: var(--radius-lg); overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.team > li::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--acc); }
 .team canvas { display: block; width: 100%; height: 56px; }
-.team .who { padding: 4px 22px 24px; display: grid; gap: 8px; }
-.team .meta { font: 500 0.76rem/1.3 var(--font-mono); color: var(--muted); }
-.team h3 { font-size: 1.12rem; letter-spacing: -0.02em; line-height: 1.25; }
-.team p { color: var(--muted); font-size: 0.9rem; line-height: 1.45; }
-@media (max-width: 1000px) { .team { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.team .who { flex: 1; padding: 4px 22px 22px; display: flex; flex-direction: column; gap: 8px; }
+.team .meta { font: 500 0.74rem/1.3 var(--font-mono); color: var(--muted); }
+.team h3 { font-size: 1.14rem; letter-spacing: -0.02em; line-height: 1.22; }
+.team p.aff { color: var(--muted); font-size: 0.88rem; line-height: 1.4; margin-bottom: 18px; }
+.team p.focus { color: var(--ink); font-size: 0.92rem; line-height: 1.5; padding-top: 10px; margin-top: 2px; border-top: 1px solid var(--line); }
+.team .skills { list-style: none; margin: 2px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.team .skills li { font: 500 0.7rem/1 var(--font-mono); padding: 6px 9px; border-radius: 999px; color: var(--ink); background: color-mix(in srgb, var(--acc) 14%, var(--surface)); }
+.team .li-link { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px 8px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: 0.84rem; font-weight: 500; color: var(--ink); text-decoration: none; transition: border-color 0.2s ease, background 0.2s ease; }
+.team .skills + .li-link { margin-top: auto; }
+.team .who > .skills { margin-bottom: 14px; }
+.team .li-link:hover { border-color: #0a66c2; }
+@media (max-width: 1100px) { .team { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .team { grid-template-columns: minmax(0, 1fr); } }
 
 /* status */
@@ -213,7 +221,7 @@ section { padding-block: 96px 0; }
 /* footer */
 footer { margin-top: 96px; background: var(--footer-bg); color: var(--footer-ink); }
 footer .wrap { padding-block: 56px 40px; display: grid; gap: 40px; }
-.foot-top { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)); gap: 32px; }
+.foot-top { display: grid; grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr)); gap: 32px; }
 .foot-top p { color: var(--footer-muted); max-width: 26rem; margin-top: 10px; font-size: 0.95rem; }
 .foot-top p.foot-tag { color: var(--footer-ink); font-size: clamp(1.25rem, 1rem + 1vw, 1.6rem); line-height: 1.2; font-weight: 500; letter-spacing: -0.02em; margin-top: 18px; max-width: none; }
 .foot-col { display: grid; gap: 10px; align-content: start; font-size: 0.92rem; }
@@ -306,35 +314,47 @@ main > .wrap { position: relative; z-index: 1; }
 @media (max-width: 1000px) { .domains { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .domains { grid-template-columns: minmax(0, 1fr); } }
 
-/* clients: one card per client, transparent logo straight on the card, name and delivered work underneath.
-   Logos are evened out by optical size; grey until pointed at on hover-capable screens; white marks on the dark theme. */
+/* clients: one card per client, a coloured top edge, the logo in full colour on a white plate,
+   area tags, then the delivered work. */
 .clients { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .clients > li { display: grid; min-width: 0; }
-.client { margin: 0; background: var(--panel); border-radius: var(--radius-lg); padding: 10px 10px 18px; display: grid; gap: 14px; align-content: start; min-width: 0; transition: translate 0.3s ease, box-shadow 0.3s ease; }
-.client-plate { height: 140px; display: grid; place-items: center; padding: 20px; }
-.client-plate img { display: block; width: auto; height: var(--h, 50px); max-width: 100%; object-fit: contain; transition: filter 0.35s ease, opacity 0.35s ease; }
-.client figcaption { padding: 0 12px; display: grid; gap: 4px; align-content: start; min-height: 45px; min-width: 0; }
-.client figcaption b { font-weight: 500; font-size: 1rem; letter-spacing: -0.01em; }
+.client { --acc: var(--wave-a); position: relative; overflow: hidden; margin: 0; background: var(--panel); border-radius: var(--radius-lg); padding: 14px 10px 20px; display: grid; gap: 16px; align-content: start; min-width: 0; transition: translate 0.3s ease, box-shadow 0.3s ease; }
+.client::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--acc); }
+.client-plate { height: 128px; display: grid; place-items: center; padding: 20px; background: #ffffff; border-radius: calc(var(--radius-lg) - 8px); box-shadow: inset 0 0 0 1px rgba(23, 21, 15, 0.06); }
+.client-plate img { display: block; width: auto; height: var(--h, 50px); max-width: 100%; object-fit: contain; transition: transform 0.35s ease; }
+.client:hover .client-plate img { transform: scale(1.04); }
+.client figcaption { padding: 0 12px; display: grid; gap: 4px; align-content: start; min-width: 0; }
+.client figcaption b { font-weight: 500; font-size: 1.12rem; letter-spacing: -0.015em; }
 .client figcaption span { font: 500 0.74rem/1.3 var(--font-mono); color: var(--muted); }
-.client-work { margin: 2px 12px 0; padding-top: 14px; border-top: 1px solid var(--line); display: grid; gap: 6px; font-size: 0.93rem; line-height: 1.5; color: var(--ink); }
+.client-tags { list-style: none; margin: 0; padding: 0 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+.client-tags li { font: 500 0.72rem/1 var(--font-mono); padding: 7px 10px; border-radius: 999px; color: var(--ink); background: color-mix(in srgb, var(--acc) 14%, var(--surface)); }
+.client-work { margin: 0 12px; padding-top: 14px; border-top: 1px solid var(--line); display: grid; gap: 6px; font-size: 0.93rem; line-height: 1.5; color: var(--ink); }
 .client-work .k { font: 500 0.72rem/1 var(--font-mono); color: var(--muted); }
 .client-quote { margin: 6px 12px 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 0.95rem; line-height: 1.5; color: var(--ink); }
 .client-quote cite { display: block; margin-top: 8px; font-style: normal; font-size: 0.82rem; color: var(--muted); }
-@media (hover: hover) {
-  .client-plate img { filter: grayscale(1); opacity: 0.8; }
-  .client:hover .client-plate img { filter: none; opacity: 1; }
-  .client:hover { translate: 0 -4px; box-shadow: 0 22px 40px -28px rgba(0, 0, 0, 0.35); }
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .client-plate img { filter: brightness(0) invert(1); opacity: 0.82; }
-  :root:not([data-theme="light"]) .client:hover .client-plate img { filter: brightness(0) invert(1); opacity: 1; }
-}
-:root[data-theme="dark"] .client-plate img { filter: brightness(0) invert(1); opacity: 0.82; }
-:root[data-theme="dark"] .client:hover .client-plate img { filter: brightness(0) invert(1); opacity: 1; }
+.clients-cta { margin-top: 18px; color: var(--muted); font-size: 0.95rem; }
+.clients-cta a { color: var(--ink); font-weight: 500; text-decoration: none; margin-left: 4px; white-space: nowrap; }
+.clients-cta a:hover .arrow { transform: translateX(2px); }
+@media (hover: hover) { .client:hover { translate: 0 -4px; box-shadow: 0 22px 40px -28px rgba(0, 0, 0, 0.35); } }
 @media (max-width: 900px) { .clients { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .clients { grid-template-columns: minmax(0, 1fr); } .client-plate { height: 112px; } }
+@media (max-width: 560px) { .clients { grid-template-columns: minmax(0, 1fr); } .client-plate { height: 108px; } }
+.li-link svg { flex: none; }
 .domains li { transition: translate 0.3s ease, box-shadow 0.3s ease; }
 .domains li:hover { translate: 0 -4px; box-shadow: 0 22px 40px -28px rgba(0, 0, 0, 0.35); }
+/* research teaser in the R&D section */
+.research-teaser { margin-top: 16px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; border-radius: var(--radius-lg); overflow: hidden; background: var(--panel); text-decoration: none; color: inherit; transition: translate 0.3s ease, box-shadow 0.3s ease; }
+.research-teaser:hover { translate: 0 -4px; box-shadow: 0 22px 40px -28px rgba(0, 0, 0, 0.35); }
+.rt-media { display: block; background: #f6f3ec; }
+.rt-media video { display: block; width: 100%; height: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.rt-text { padding: clamp(22px, 3vw, 36px); display: grid; gap: 12px; align-content: center; }
+.rt-text b { font-weight: 500; font-size: clamp(1.3rem, 1rem + 1vw, 1.7rem); letter-spacing: -0.02em; line-height: 1.15; }
+.rt-text > span:not(.label):not(.rt-link) { color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
+.rt-link { font-weight: 500; font-size: 0.95rem; }
+.research-teaser:hover .arrow { transform: translateX(2px); }
+@media (max-width: 760px) { .research-teaser { grid-template-columns: minmax(0, 1fr); } }
+/* intro video: brand-cream film in a warm panel frame */
+.intro-frame { border-radius: var(--radius-lg); background: var(--panel); padding: clamp(8px, 1.2vw, 14px); }
+.intro-frame video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: calc(var(--radius-lg) - 8px); background: #f6f3ec; }
 </style>
 </head>
 <body>
@@ -352,7 +372,9 @@ main > .wrap { position: relative; z-index: 1; }
       <a href="#private">Privacy</a>
       <a href="#clients">Clients</a>
       <a href="#team">Team</a>
+      <a href="join/">Join us</a>
       <a href="#status">Status</a>
+      <a href="research/">Research</a>
     </nav>
     <a class="pill dark sm" href="#contact">Get early access</a>
   </div>
@@ -390,6 +412,16 @@ main > .wrap { position: relative; z-index: 1; }
       </div>
     </figure>
     </div>
+
+    <section id="intro">
+      <div class="section-title">
+        <h2>Tunelet AI at a glance.</h2>
+        <p>From the data you already have to a model that runs on your own hardware, step by step.</p>
+      </div>
+      <div class="intro-frame">
+        <video src="media/tunelet-intro.mp4" poster="media/tunelet-intro.jpg" controls muted loop playsinline preload="metadata" data-auto aria-label="Tunelet AI introduction: the kinds of data a team already has, why it cannot go to an online AI, how Tunelet trains a model on your own hardware, measured results, who it is for, and the tagline Train your AI to mind your business."></video>
+      </div>
+    </section>
 
     <section id="how">
       <div class="section-title">
@@ -544,41 +576,44 @@ main > .wrap { position: relative; z-index: 1; }
     <section id="clients">
       <div class="section-title">
         <h2>Clients.</h2>
-        <p>Organisations we have delivered work for.</p>
+        <p>Our team has delivered expert-written training data, answer review and model evaluations for these companies. The same expert review prepares the data your own model learns from.</p>
       </div>
       <ul class="clients">
-        <li><figure class="client">
+        <li><figure class="client" style="--acc: var(--wave-a)">
           <div class="client-plate"><img src="assets/clients/hrlance.png" alt="HRLance Services Pvt. Ltd. logo" width="560" height="156" loading="lazy" style="--h:50px"></div>
-          <figcaption><b>HRLance</b><span>Services Pvt. Ltd.</span></figcaption>
+          <figcaption><b>HRLance</b><span>Services Pvt. Ltd. · HR services</span></figcaption>
+          <ul class="client-tags" aria-label="Areas"><li>HR screening</li><li>Employee queries</li><li>Evaluations</li></ul>
           <p class="client-work"><span class="k">What we delivered</span>Expert-checked training data and evaluations for HR screening and employee queries.</p>
           <!-- Feedback: paste the client's own approved words and their name and role, then delete "hidden". Never publish invented quotes. -->
           <blockquote class="client-quote" hidden><p></p><cite></cite></blockquote>
         </figure></li>
-        <li><figure class="client">
+        <li><figure class="client" style="--acc: var(--wave-b)">
           <div class="client-plate"><img src="assets/clients/hellmo.png" alt="HeLLMo India Private Ltd logo" width="511" height="160" loading="lazy" style="--h:54px"></div>
-          <figcaption><b>HeLLMo</b><span>India Private Ltd</span></figcaption>
+          <figcaption><b>HeLLMo</b><span>India Private Ltd · AI models</span></figcaption>
+          <ul class="client-tags" aria-label="Areas"><li>Engineering</li><li>Accounting</li><li>Answer review</li><li>RLHF</li></ul>
           <p class="client-work"><span class="k">What we delivered</span>Expert-written engineering and accounting data, with answer review and RLHF feedback for their models.</p>
           <blockquote class="client-quote" hidden><p></p><cite></cite></blockquote>
         </figure></li>
-        <li><figure class="client">
+        <li><figure class="client" style="--acc: var(--wave-c)">
           <div class="client-plate"><img src="assets/clients/octapm.png" alt="octapm logo" width="560" height="139" loading="lazy" style="--h:40px"></div>
-          <figcaption><b>octapm</b></figcaption>
+          <figcaption><b>octapm</b><span>Construction project management</span></figcaption>
+          <ul class="client-tags" aria-label="Areas"><li>Estimating</li><li>Scheduling</li><li>Project management</li></ul>
           <p class="client-work"><span class="k">What we delivered</span>Training data for construction estimating, scheduling and project management.</p>
           <blockquote class="client-quote" hidden><p></p><cite></cite></blockquote>
         </figure></li>
       </ul>
+      <p class="clients-cta">We are taking on a few early partners with confidential work. <a href="#contact">Talk to us <span class="arrow" aria-hidden="true">→</span></a></p>
     </section>
 
     <section id="team">
       <div class="section-title">
         <h2>The team.</h2>
-        <p>Four founders with doctorates, covering model science, commercial operations, evaluation and engineering delivery.</p>
       </div>
       <ul class="team">
-        <li><canvas data-scene="sig" data-seed="1" aria-hidden="true"></canvas><div class="who"><span class="meta">Scientific and technical lead</span><h3>Dr Pavan Kumar Asur Vijaya Kumar</h3><p>Assistant Professor, IIT Kharagpur</p></div></li>
-        <li><canvas data-scene="sig" data-seed="2" aria-hidden="true"></canvas><div class="who"><span class="meta">Commercial strategy and operations lead</span><h3>Dr Farish Jazlan</h3><p>PhD, Michigan State University</p></div></li>
-        <li><canvas data-scene="sig" data-seed="3" aria-hidden="true"></canvas><div class="who"><span class="meta">Data quality and evaluation lead</span><h3>Dr Mohamed Mohamed</h3><p>PhD, Louisiana State University</p></div></li>
-        <li><canvas data-scene="sig" data-seed="4" aria-hidden="true"></canvas><div class="who"><span class="meta">Engineering applications and delivery lead</span><h3>Dr Mohamed Ayman Abdelmageed</h3><p>PhD, Louisiana State University. Built the AI Training Lab.</p></div></li>
+        <li class="member" style="--acc: var(--wave-a)"><canvas data-scene="sig" data-seed="1" aria-hidden="true"></canvas><div class="who"><span class="meta">Scientific and technical lead</span><h3>Pavan Kumar</h3><p class="aff">Assistant Professor, IIT Kharagpur</p><a class="li-link" href="https://www.linkedin.com/in/pavan-kumar-asur/" target="_blank" rel="noopener" aria-label="Pavan Kumar on LinkedIn"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#0a66c2"/><circle cx="4.6" cy="4.7" r="1.25" fill="#fff"/><rect x="3.55" y="6.4" width="2.1" height="6.1" fill="#fff"/><path d="M7.3 6.4h2v.9c.3-.55 1-1.05 2.05-1.05 1.95 0 2.35 1.25 2.35 2.9v3.35h-2.1V9.5c0-.75-.15-1.4-.95-1.4-.85 0-1.25.6-1.25 1.5v2.9H7.3z" fill="#fff"/></svg>LinkedIn</a></div></li>
+        <li class="member" style="--acc: var(--wave-b)"><canvas data-scene="sig" data-seed="2" aria-hidden="true"></canvas><div class="who"><span class="meta">Commercial strategy and operations lead</span><h3>Farish Jazlan</h3><p class="aff">PhD, Michigan State University</p><a class="li-link" href="https://www.linkedin.com/in/farishjazlan" target="_blank" rel="noopener" aria-label="Farish Jazlan on LinkedIn"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#0a66c2"/><circle cx="4.6" cy="4.7" r="1.25" fill="#fff"/><rect x="3.55" y="6.4" width="2.1" height="6.1" fill="#fff"/><path d="M7.3 6.4h2v.9c.3-.55 1-1.05 2.05-1.05 1.95 0 2.35 1.25 2.35 2.9v3.35h-2.1V9.5c0-.75-.15-1.4-.95-1.4-.85 0-1.25.6-1.25 1.5v2.9H7.3z" fill="#fff"/></svg>LinkedIn</a></div></li>
+        <li class="member" style="--acc: var(--wave-c)"><canvas data-scene="sig" data-seed="3" aria-hidden="true"></canvas><div class="who"><span class="meta">Data quality and evaluation lead</span><h3>Mohamed Mohamed</h3><p class="aff">PhD, Louisiana State University</p><a class="li-link" href="https://www.linkedin.com/in/mohamed-e-mohamed-phd-39b6a2162/" target="_blank" rel="noopener" aria-label="Mohamed Mohamed on LinkedIn"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#0a66c2"/><circle cx="4.6" cy="4.7" r="1.25" fill="#fff"/><rect x="3.55" y="6.4" width="2.1" height="6.1" fill="#fff"/><path d="M7.3 6.4h2v.9c.3-.55 1-1.05 2.05-1.05 1.95 0 2.35 1.25 2.35 2.9v3.35h-2.1V9.5c0-.75-.15-1.4-.95-1.4-.85 0-1.25.6-1.25 1.5v2.9H7.3z" fill="#fff"/></svg>LinkedIn</a></div></li>
+        <li class="member" style="--acc: #e0607e"><canvas data-scene="sig" data-seed="4" aria-hidden="true"></canvas><div class="who"><span class="meta">Engineering applications and delivery lead</span><h3>Mohamed Ayman Abdelmageed</h3><p class="aff">PhD, Louisiana State University</p><a class="li-link" href="https://www.linkedin.com/in/mohammedayman" target="_blank" rel="noopener" aria-label="Mohamed Ayman Abdelmageed on LinkedIn"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#0a66c2"/><circle cx="4.6" cy="4.7" r="1.25" fill="#fff"/><rect x="3.55" y="6.4" width="2.1" height="6.1" fill="#fff"/><path d="M7.3 6.4h2v.9c.3-.55 1-1.05 2.05-1.05 1.95 0 2.35 1.25 2.35 2.9v3.35h-2.1V9.5c0-.75-.15-1.4-.95-1.4-.85 0-1.25.6-1.25 1.5v2.9H7.3z" fill="#fff"/></svg>LinkedIn</a></div></li>
       </ul>
     </section>
 
@@ -607,6 +642,15 @@ main > .wrap { position: relative; z-index: 1; }
           </ul>
         </div>
       </div>
+      <a class="research-teaser" href="research/">
+        <span class="rt-media"><video src="research/media/soap_line.mp4" poster="research/media/soap_line.jpg" muted loop playsinline preload="none" data-auto aria-hidden="true"></video></span>
+        <span class="rt-text">
+          <span class="label">Research · robot learning</span>
+          <b>Teaching robots from your operators’ hands</b>
+          <span>Operator video, hand tracking and a physics simulation of a soap packing line with every case a packer meets. Simulation only so far.</span>
+          <span class="rt-link">See the research <span class="arrow" aria-hidden="true">→</span></span>
+        </span>
+      </a>
     </section>
 
     <div class="closing" id="contact">
@@ -620,8 +664,8 @@ main > .wrap { position: relative; z-index: 1; }
         <li><span class="n">03</span><b>Where it runs</b><span class="t">A workstation, a local server, or not decided yet.</span></li>
       </ol>
       <div class="mail">
-        <a class="pill dark" href="mailto:hello@tunelet.ai?subject=Early%20access%20to%20Tunelet%20AI&amp;body=The%20task%3A%0D%0A%0D%0AThe%20data%3A%0D%0A%0D%0AWhere%20it%20runs%3A%0D%0A">Email us <span class="arrow" aria-hidden="true">→</span></a>
-        <span class="addr-field"><output id="addr">hello@tunelet.ai</output><button class="pill light" id="copy" type="button" aria-label="Copy email address">Copy</button></span>
+        <a class="pill dark" href="mailto:info@tunelet.ai?subject=Early%20access%20to%20Tunelet%20AI&amp;body=The%20task%3A%0D%0A%0D%0AThe%20data%3A%0D%0A%0D%0AWhere%20it%20runs%3A%0D%0A">Email us <span class="arrow" aria-hidden="true">→</span></a>
+        <span class="addr-field"><output id="addr">info@tunelet.ai</output><button class="pill light" id="copy" type="button" aria-label="Copy email address">Copy</button></span>
       </div>
       <div class="copied" id="copied" role="status" aria-live="polite"></div>
     </div>
@@ -637,7 +681,8 @@ main > .wrap { position: relative; z-index: 1; }
         <p>Local LLM fine-tuning for sensitive data.</p>
       </div>
       <div class="foot-col"><span class="label">Product</span><a href="#how">How it works</a><a href="#domains">Domains</a><a href="#results">Results</a><a href="#private">Privacy</a></div>
-      <div class="foot-col"><span class="label">Company</span><a href="#clients">Clients</a><a href="#team">Team</a><a href="#status">Status</a><a href="#contact">Contact</a></div>
+      <div class="foot-col"><span class="label">Company</span><a href="#clients">Clients</a><a href="#team">Team</a><a href="join/">Join us</a><a href="#status">Status</a><a href="research/">Research</a><a href="#contact">Contact</a></div>
+      <div class="foot-col"><span class="label">Team on LinkedIn</span><a href="https://www.linkedin.com/in/pavan-kumar-asur/" target="_blank" rel="noopener">Pavan Kumar</a><a href="https://www.linkedin.com/in/farishjazlan" target="_blank" rel="noopener">Farish Jazlan</a><a href="https://www.linkedin.com/in/mohamed-e-mohamed-phd-39b6a2162/" target="_blank" rel="noopener">Mohamed Mohamed</a><a href="https://www.linkedin.com/in/mohammedayman" target="_blank" rel="noopener">Mohamed Ayman Abdelmageed</a></div>
     </div>
     <div class="foot-bottom"><span>© 2026 Tunelet AI</span><span>Runs on your hardware</span></div>
   </div>
@@ -898,6 +943,26 @@ main > .wrap { position: relative; z-index: 1; }
   var refresh = function () { readColors(); renderAll(); };
   if (window.matchMedia) { var mq = window.matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) mq.addEventListener("change", refresh); else if (mq.addListener) mq.addListener(refresh); }
   new MutationObserver(refresh).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+  /* clips on the home page: play while visible */
+  (function () {
+    /* muted clips play while on screen; once a visitor pauses one it stays paused */
+    var vids = [].slice.call(document.querySelectorAll("video[data-auto]"));
+    if (!vids.length) return;
+    if (!("IntersectionObserver" in window)) { vids.forEach(function (v) { v.play().catch(function () {}); }); return; }
+    vids.forEach(function (v) {
+      v.addEventListener("pause", function () { if (v._autoPause) { v._autoPause = false; return; } if (!v.ended) v._userPaused = true; });
+      v.addEventListener("play", function () { v._userPaused = false; });
+    });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) { if (!v._userPaused) v.play().catch(function () {}); }
+        else if (!v.paused) { v._autoPause = true; v.pause(); }
+      });
+    }, { threshold: 0.25 });
+    vids.forEach(function (v) { io.observe(v); });
+  })();
 
   /* ---------- motion: scroll reveals, count-ups, header state, hero parallax ---------- */
   var root = document.documentElement, nav = document.querySelector(".nav");
